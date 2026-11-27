@@ -51,13 +51,13 @@
     {
       "name": "Aliteq Ollama + Open WebUI (local LLM chat)",
       "folder": "ollama-open-webui",
-      "vast_template_id": 805904,
-      "vast_template_hash": "a4ad53d45822d9e13c52499f9ab50e58",
-      "open_on_vast": "https://cloud.vast.ai/?ref_id=623346&template_id=a4ad53d45822d9e13c52499f9ab50e58",
+      "vast_template_id": 817922,
+      "vast_template_hash": "26e7446a7d6906ee366b620c84e1e422",
+      "open_on_vast": "https://cloud.vast.ai/?ref_id=623346&template_id=26e7446a7d6906ee366b620c84e1e422",
       "image": "vastai/openwebui:v0.12.4",
       "launch_mode": "jupyter",
       "ssh": true,
-      "recommended_disk_gb": 32.0,
+      "recommended_disk_gb": 50.0,
       "docker_options": "-p 1111:1111 -p 8080:8080 -p 8384:8384 -p 72299:72299 -p 7500:7500 -p 10100:10100 -p 10200:10200 -p 11434:11434 -e OLLAMA_MODEL=\"qwen3.5:35b\" -e OPEN_BUTTON_PORT=\"1111\" -e OPEN_BUTTON_TOKEN=\"1\" -e JUPYTER_DIR=\"/\" -e DATA_DIRECTORY=\"/workspace/\" -e PORTAL_CONFIG=\"localhost:1111:11111:/:Instance Portal|localhost:7500:17500:/:Open Webui|localhost:11434:21434:/:Ollama API|localhost:8080:18080:/:Jupyter|localhost:8080:8080:/terminals/1:Jupyter Terminal|localhost:8384:18384:/:Syncthing\" -e AUTH_EXCLUDE=\"7500\"",
       "gpu_filters": {
         "cpu_arch": {
@@ -70,10 +70,7 @@
           "gte": 12.8
         },
         "gpu_ram": {
-          "gte": 16000
-        },
-        "gpu_total_ram": {
-          "gte": 32000
+          "gte": 22000
         }
       },
       "description": "Open Webui with Ollama backend",
