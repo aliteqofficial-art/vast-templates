@@ -1,0 +1,111 @@
+{
+  "publisher": "Aliteq (https://aliteq.com)",
+  "checked": "2026-11-27",
+  "source": "Vast.ai template API, console.vast.ai/api/v0/template",
+  "referral": {
+    "vast_referral_code": "623346",
+    "referral_link": "https://cloud.vast.ai/?ref_id=623346",
+    "you_get": "No sign-up bonus (Vast's referral page lists none)",
+    "we_get": "3% of what referred accounts spend, per Vast's referral program",
+    "terms": "https://docs.vast.ai/guides/reference/referral-program"
+  },
+  "live_gpu_prices": "https://aliteq.com/vast-ai-pricing",
+  "live_gpu_prices_markdown": "https://aliteq.com/vast-ai-pricing.md",
+  "templates": [
+    {
+      "name": "Aliteq Inkling 2 Mini (llama.cpp, 24GB GPU)",
+      "folder": "inkling-2-mini",
+      "vast_template_id": 811843,
+      "vast_template_hash": "a774aa819ddc58c0c3ff05d2fac9c11d",
+      "open_on_vast": "https://cloud.vast.ai/?ref_id=623346&template_id=a774aa819ddc58c0c3ff05d2fac9c11d",
+      "image": "ghcr.io/ggml-org/llama.cpp:server-cuda-b12602",
+      "launch_mode": "args",
+      "ssh": false,
+      "recommended_disk_gb": 40.0,
+      "docker_options": "-p 8080:8080 -e LLAMA_API_KEY=CHANGE-ME-to-your-own-long-random-key -e LLAMA_CACHE=/workspace/llama-cache",
+      "gpu_filters": {
+        "num_gpus": {
+          "eq": 1
+        },
+        "gpu_ram": {
+          "gte": 22000
+        },
+        "cuda_max_good": {
+          "gte": 12.8
+        },
+        "compute_cap": {
+          "gte": 750
+        },
+        "cpu_arch": {
+          "in": [
+            "amd64"
+          ]
+        },
+        "inet_down": {
+          "gte": 200
+        }
+      },
+      "description": "Inkling 2 Mini (Thinking Machines) on the official llama.cpp server, IQ4_NL, 32K context, OpenAI-compatible API + chat UI. Fits one 24GB GPU.",
+      "image_source": "https://github.com/ggml-org/llama.cpp/pkgs/container/llama.cpp"
+    },
+    {
+      "name": "Aliteq Ollama + Open WebUI (local LLM chat)",
+      "folder": "ollama-open-webui",
+      "vast_template_id": 805904,
+      "vast_template_hash": "a4ad53d45822d9e13c52499f9ab50e58",
+      "open_on_vast": "https://cloud.vast.ai/?ref_id=623346&template_id=a4ad53d45822d9e13c52499f9ab50e58",
+      "image": "vastai/openwebui:v0.12.4",
+      "launch_mode": "jupyter",
+      "ssh": true,
+      "recommended_disk_gb": 32.0,
+      "docker_options": "-p 1111:1111 -p 8080:8080 -p 8384:8384 -p 72299:72299 -p 7500:7500 -p 10100:10100 -p 10200:10200 -p 11434:11434 -e OLLAMA_MODEL=\"qwen3.5:35b\" -e OPEN_BUTTON_PORT=\"1111\" -e OPEN_BUTTON_TOKEN=\"1\" -e JUPYTER_DIR=\"/\" -e DATA_DIRECTORY=\"/workspace/\" -e PORTAL_CONFIG=\"localhost:1111:11111:/:Instance Portal|localhost:7500:17500:/:Open Webui|localhost:11434:21434:/:Ollama API|localhost:8080:18080:/:Jupyter|localhost:8080:8080:/terminals/1:Jupyter Terminal|localhost:8384:18384:/:Syncthing\" -e AUTH_EXCLUDE=\"7500\"",
+      "gpu_filters": {
+        "cpu_arch": {
+          "in": [
+            "amd64",
+            "arm64"
+          ]
+        },
+        "cuda_max_good": {
+          "gte": 12.8
+        },
+        "gpu_ram": {
+          "gte": 16000
+        },
+        "gpu_total_ram": {
+          "gte": 32000
+        }
+      },
+      "description": "Open Webui with Ollama backend",
+      "image_source": "https://hub.docker.com/r/vastai/openwebui/"
+    },
+    {
+      "name": "Aliteq ComfyUI (Flux, SDXL, Wan ready)",
+      "folder": "comfyui",
+      "vast_template_id": 805903,
+      "vast_template_hash": "0ab5fb6b65703a1865fef450b2a61d14",
+      "open_on_vast": "https://cloud.vast.ai/?ref_id=623346&template_id=0ab5fb6b65703a1865fef450b2a61d14",
+      "image": "vastai/comfy:v0.43.0-cuda-13.2-py312",
+      "launch_mode": "jupyter",
+      "ssh": true,
+      "recommended_disk_gb": 32.0,
+      "docker_options": "-p 1111:1111 -p 8080:8080 -p 8384:8384 -p 72299:72299 -p 8188:8188 -p 8288:8288 -p 10100:10100 -p 10200:10200 -e COMFYUI_ARGS=\"--disable-auto-launch --disable-xformers --port 18188 --enable-cors-header\" -e COMFYUI_API_BASE=\"http://localhost:18188\" -e PROVISIONING_COMFYUI_WORKFLOWS=\"https://raw.githubusercontent.com/Comfy-Org/workflow_templates/refs/heads/main/templates/sdxlturbo_example.json\" -e PORTAL_CONFIG=\"localhost:1111:11111:/:Instance Portal|localhost:8188:18188:/:ComfyUI|localhost:8288:18288:/docs:API Wrapper|localhost:8188:18188:/:ComfyUI|localhost:8080:18080:/:Jupyter|localhost:8080:8080:/terminals/1:Jupyter Terminal|localhost:8384:18384:/:Syncthing\" -e OPEN_BUTTON_PORT=\"1111\" -e JUPYTER_DIR=\"/\" -e DATA_DIRECTORY=\"/workspace/\" -e OPEN_BUTTON_TOKEN=\"1\"",
+      "gpu_filters": {
+        "compute_cap": {
+          "gte": 800
+        },
+        "cuda_max_good": {
+          "gte": 13.2
+        },
+        "cpu_arch": {
+          "in": [
+            "amd64",
+            "arm64"
+          ]
+        }
+      },
+      "description": "ComfyUI Image and video generation software",
+      "image_source": "https://hub.docker.com/r/vastai/comfy/"
+    }
+  ]
+}
