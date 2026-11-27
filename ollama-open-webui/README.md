@@ -8,14 +8,16 @@ Settings read from Vast's template API, November 27, 2026 (Vast template 805904)
 |---|---|
 | Image | `vastai/openwebui:v0.12.4`, Vast's own maintained Open WebUI image ([Docker Hub](https://hub.docker.com/r/vastai/openwebui/)) |
 | Launch mode | Jupyter, with SSH on |
-| GPU filter | CUDA 12.8+, 16 GB+ per GPU, 32 GB+ in total |
+| Vast filter | `gpu_ram` ≥ 16000 MB per GPU and `gpu_total_ram` ≥ 32000 MB, `cuda_max_good` ≥ 12.8, CPU amd64 or arm64 |
 | Default model setting | `OLLAMA_MODEL="qwen3.5:35b"` (change it in the template's environment before renting) |
 | Default disk | 32 GB |
 | Apps in the Instance Portal | Open WebUI (port 7500), Ollama API (port 11434), Jupyter and terminal (8080), Syncthing (8384) |
 
 ## Pick the GPU by model size
 
-A model has to fit in VRAM with room for its context. Rough guide for 4-bit downloads: 7–9B models on 8–12 GB, 14B on 16 GB, 27–35B on 24–32 GB, 70B on 48 GB+. For any specific model, our calculator shows what fits and the cheapest card that runs it: [cost to run a model](https://aliteq.com/cost-to-run). Live hourly prices: [Vast.ai GPU prices today](https://aliteq.com/vast-ai-pricing).
+**This template lists machines with 32 GB+ of VRAM in total**, such as one RTX 5090 (32 GB), one 48 GB card, or 2× 16 GB or 2× 24 GB cards (each GPU needs 16 GB+). Machines with a single 8–24 GB card, RTX 3090 and RTX 4090 included, never show up in its search.
+
+Within that, a model has to fit in VRAM with room for its context. The default `qwen3.5:35b` is a 22 GB download (Q4_K_M weights plus its vision projector, per [Ollama's library](https://ollama.com/library/qwen3.5)), so it fits on every machine the template lists. 4-bit 70B models need 48 GB+. For any specific model, our calculator shows what fits and the cheapest card that runs it: [cost to run a model](https://aliteq.com/cost-to-run). Live hourly prices: [Vast.ai GPU prices today](https://aliteq.com/vast-ai-pricing).
 
 ## Steps
 
